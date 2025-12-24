@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ata de Reunião Estratégica - Casa Goianita</title>
+    
+    <!-- Fontes (V5.2: Poppins & Merriweather) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS (CDN para prototipagem rápida) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração Tailwind conforme Design System V5.2 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        live: {
+                            deep: '#06192a',
+                            glass: 'rgba(10, 36, 61, 0.85)',
+                            glassHover: 'rgba(15, 45, 75, 0.90)',
+                            accent: '#00e800',
+                            accentDim: 'rgba(0, 232, 0, 0.15)',
+                        },
+                        text: {
+                            primary: '#ffffff',
+                            muted: '#cccccc',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+                        'aurora': 'auroraMove 20s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        auroraMove: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- BRAND CORE V5.2 (CSS Variables) --- */
+        :root {
+            --live-deep: #06192a;
+            --live-glass: rgba(10, 36, 61, 0.85);
+            --live-glass-hover: rgba(15, 45, 75, 0.90);
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 232, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--live-deep);
+            color: #ffffff;
+            overflow-x: hidden;
+            /* Camada Base */
+        }
+
+        /* --- LAYERING SYSTEM (V5.2) --- */
+        
+        /* Camada Textura (Z-2) */
+        .layer-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.12;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* Camada Luz (Z-1) */
+        .layer-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            /* Default: Aurora Mobile */
+            background: radial-gradient(circle at 50% 50%, rgba(0, 232, 0, 0.05), transparent 70%);
+            animation: auroraMove 10s infinite alternate;
+        }
+
+        /* Flashlight Effect (Desktop Only) */
+        @media (hover: hover) {
+            .layer-light {
+                animation: none;
+                background: radial-gradient(
+                    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                    rgba(0, 232, 0, 0.07), 
+                    transparent 40%
+                );
+            }
+        }
+
+        /* --- COMPONENTES --- */
+
+        /* Card Halo V5.2 */
+        .card-halo {
+            background: var(--live-glass);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Desktop Hover Interaction */
+        @media (hover: hover) {
+            .card-halo:hover {
+                border-color: var(--live-accent);
+                transform: translateY(-8px);
+                box-shadow: 0 10px 40px -10px var(--live-accent-dim);
+            }
+            .card-halo:hover .icon-glow {
+                color: var(--live-accent);
+                text-shadow: 0 0 15px var(--live-accent);
+            }
+        }
+
+        /* Mobile Active State */
+        @media (hover: none) {
+            .card-halo:active {
+                transform: scale(0.98);
+                border-color: var(--border-active);
+            }
+        }
+
+        /* Scrollbar Invisível (Navegação Horizontal) */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Tipografia de Relatório */
+        .text-report {
+            font-family: 'Merriweather', serif;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-live-accent selection:text-black">
+
+    <!-- Camadas Atmosféricas -->
+    <div class="layer-texture"></div>
+    <div class="layer-light" id="flashlight"></div>
+
+    <!-- Header Fixo -->
+    <header class="fixed top-0 w-full z-50 border-b border-[rgba(255,255,255,0.05)] bg-[#06192a]/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Logo" class="h-6 opacity-90">
+                <div class="h-4 w-[1px] bg-white/20"></div>
+                <span class="text-xs font-semibold tracking-widest text-live-accent uppercase">Docs Inteligentes</span>
+            </div>
+            <div class="text-xs text-text-muted hidden md:block">V5.2 Mobile Intelligence</div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-20 px-4 md:px-8 max-w-7xl mx-auto space-y-12">
+
+        <!-- Hero Section -->
+        <section class="opacity-0 animate-fade-in text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-live-accent/30 bg-live-accent/5 text-live-accent text-xs font-bold uppercase tracking-wider mb-6">
+                <span class="w-2 h-2 rounded-full bg-live-accent animate-pulse"></span>
+                Ata Oficial
+            </div>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+                Reunião Estratégica <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-live-accent to-emerald-600">Casa Goianita</span>
+            </h1>
+            <p class="text-text-muted text-lg max-w-2xl md:mx-0 mx-auto font-serif">
+                Definições cruciais sobre Estratégia Fiscal, Integração de CNPJs (Castor x Virtual) e operação de E-commerce.
+            </p>
+        </section>
+
+        <!-- Meta Info (Grid Mobile First) -->
+        <section class="opacity-0 animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="card-halo p-6 flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-live-accent">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-text-muted uppercase tracking-wider">Data</div>
+                        <div class="font-semibold">23 de Dezembro, 2025</div>
+                    </div>
+                </div>
+                <div class="card-halo p-6 flex items-center gap-4 md:col-span-2">
+                    <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-live-accent">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-text-muted uppercase tracking-wider">Participantes</div>
+                        <div class="font-semibold">Sr. Carlos, Matheus (Contador), Cléber, Phillip, Curuca</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegação Interna (Mobile Scroll) -->
+        <nav class="opacity-0 animate-fade-in sticky top-16 z-40 -mx-4 px-4 md:mx-0 md:px-0 py-4 bg-live-deep/95 backdrop-blur-xl border-b border-white/5" style="animation-delay: 0.2s;">
+            <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 md:pb-0">
+                <a href="#contexto" class="flex-shrink-0 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-medium hover:border-live-accent hover:text-live-accent transition-colors">Contexto</a>
+                <a href="#diagnostico" class="flex-shrink-0 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-medium hover:border-live-accent hover:text-live-accent transition-colors">Diagnóstico</a>
+                <a href="#deliberacoes" class="flex-shrink-0 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-medium hover:border-live-accent hover:text-live-accent transition-colors">Deliberações</a>
+                <a href="#tarefas" class="flex-shrink-0 px-4 py-2 rounded-lg bg-live-accent/10 border border-live-accent/30 text-live-accent text-sm font-bold">Próximos Passos</a>
+            </div>
+        </nav>
+
+        <!-- 1. Contexto -->
+        <section id="contexto" class="opacity-0 animate-fade-in space-y-6" style="animation-delay: 0.3s;">
+            <h2 class="text-2xl font-bold flex items-center gap-3">
+                <span class="w-1 h-8 bg-live-accent rounded-full"></span>
+                O Dilema dos CNPJs
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card Castor -->
+                <div class="card-halo p-8">
+                    <i class="fa-solid fa-cart-shopping text-3xl text-gray-500 mb-6 icon-glow transition-all duration-300"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Castor (Compras)</h3>
+                    <p class="text-report text-sm mb-4">
+                        Essencial para compras a prazo (crédito aprovado). Opera sob regime Simples/Lucro Real (em discussão).
+                    </p>
+                    <ul class="space-y-2 text-sm text-text-muted">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-live-accent mt-1"></i> Possui crédito ativo.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-live-accent mt-1"></i> Vital para abastecimento.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-red-500 mt-1"></i> Sem integração PDV.</li>
+                    </ul>
+                </div>
+
+                <!-- Card Virtual -->
+                <div class="card-halo p-8">
+                    <i class="fa-solid fa-store text-3xl text-gray-500 mb-6 icon-glow transition-all duration-300"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Virtual (Vendas)</h3>
+                    <p class="text-report text-sm mb-4">
+                        Empresas em Recuperação Judicial/Sucessão. Foco na venda, restrição para compras a prazo.
+                    </p>
+                    <ul class="space-y-2 text-sm text-text-muted">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-live-accent mt-1"></i> Venda Consumidor Final.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-yellow-500 mt-1"></i> Compra apenas à vista.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-yellow-500 mt-1"></i> Risco de "Estoque Fantasma".</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Diagnóstico -->
+        <section id="diagnostico" class="opacity-0 animate-fade-in space-y-6" style="animation-delay: 0.4s;">
+            <h2 class="text-2xl font-bold flex items-center gap-3">
+                <span class="w-1 h-8 bg-live-accent rounded-full"></span>
+                Diagnóstico Crítico
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card-halo p-6">
+                    <div class="text-xs font-bold text-live-accent uppercase mb-2">Risco Fiscal</div>
+                    <h4 class="text-lg font-bold mb-3">Conflito de Estoque</h4>
+                    <p class="text-report text-sm">Compra Castor / Venda Virtual sem transferência gera passivo e impede auditoria. Transferência formal geraria bitributação.</p>
+                </div>
+                <div class="card-halo p-6">
+                    <div class="text-xs font-bold text-live-accent uppercase mb-2">Operacional</div>
+                    <h4 class="text-lg font-bold mb-3">Bloqueio PDV</h4>
+                    <p class="text-report text-sm">Clientes não aceitam duas notas/pagamentos. Falta de TEF na Castor impede emissão de NFC-e.</p>
+                </div>
+                <div class="card-halo p-6">
+                    <div class="text-xs font-bold text-live-accent uppercase mb-2">Digital</div>
+                    <h4 class="text-lg font-bold mb-3">E-commerce</h4>
+                    <p class="text-report text-sm">Manter na Matriz (Final 29) para preservar ranking. Estoque segregado logicamente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Deliberações -->
+        <section id="deliberacoes" class="opacity-0 animate-fade-in space-y-6" style="animation-delay: 0.5s;">
+            <h2 class="text-2xl font-bold flex items-center gap-3">
+                <span class="w-1 h-8 bg-live-accent rounded-full"></span>
+                Decisões Tomadas
+            </h2>
+            <div class="card-halo p-0 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-map-location-dot text-live-accent"></i>
+                            <h3 class="font-bold text-lg">Centralização Física</h3>
+                        </div>
+                        <p class="text-report mb-4">
+                            O Sr. Carlos manifestou o <strong class="text-white">desejo estratégico</strong> de futuramente fechar duas unidades físicas para concentrar esforços na loja 85 e online.
+                        </p>
+                        <div class="bg-yellow-500/10 p-4 rounded-lg border border-yellow-500/20">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fa-solid fa-circle-info text-yellow-500 text-xs"></i>
+                                <span class="text-xs font-bold text-yellow-500 uppercase">Status</span>
+                            </div>
+                            <div class="text-sm text-text-muted">Proposta em análise. Decisão sujeita à aprovação do Conselho Gestor.</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-server text-live-accent"></i>
+                            <h3 class="font-bold text-lg">Inclusão ERP (Olist)</h3>
+                        </div>
+                        <p class="text-report mb-4">A Castor deve ser integrada imediatamente via Multi-empresa.</p>
+                        <ul class="text-sm space-y-2 text-text-muted">
+                            <li>• Fim das operações "por fora"</li>
+                            <li>• Contratação de licença adicional</li>
+                            <li>• Gestão unificada de estoque</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Soluções Paliativas -->
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div class="p-4 rounded-xl border border-white/10 bg-white/5">
+                    <h5 class="font-bold text-white mb-1">1. Segregação</h5>
+                    <p class="text-xs text-text-muted">Produtos Castor (ex: Brinox) vendidos apenas no login Castor.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-white/10 bg-white/5">
+                    <h5 class="font-bold text-white mb-1">2. B2B (Hotéis)</h5>
+                    <p class="text-xs text-text-muted">Orçamento e Faturamento 100% Castor (Nota única).</p>
+                </div>
+                <div class="p-4 rounded-xl border border-white/10 bg-white/5">
+                    <h5 class="font-bold text-white mb-1">3. TEF Urgente</h5>
+                    <p class="text-xs text-text-muted">Homologar TEF na Castor para emitir Cupom Fiscal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Próximos Passos (Action Plan) -->
+        <section id="tarefas" class="opacity-0 animate-fade-in space-y-6 pb-10" style="animation-delay: 0.6s;">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-bold flex items-center gap-3">
+                    <span class="w-1 h-8 bg-live-accent rounded-full"></span>
+                    Próximos Passos (Action Plan)
+                </h2>
+                <i class="fa-solid fa-list-check text-2xl text-white/50"></i>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Task 1 -->
+                <div class="card-halo p-4 md:p-6 flex flex-col md:flex-row md:items-center gap-4 group cursor-pointer border-l-4 border-l-live-accent">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full border-2 border-live-accent/50 flex items-center justify-center group-hover:bg-live-accent group-hover:border-live-accent transition-all">
+                        <i class="fa-solid fa-check text-live-deep opacity-0 group-hover:opacity-100 font-bold"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-lg group-hover:text-live-accent transition-colors">Configuração Multi-Empresa Olist</h4>
+                        <p class="text-sm text-text-muted">Habilitar ambiente CNPJ Castor, configurar emissão de notas e importar estoque.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-text-muted border border-white/10">Eduardo Freitas / TI</span>
+                        <span class="px-3 py-1 rounded-full bg-live-accent/10 text-live-accent font-mono">2 dias</span>
+                    </div>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="card-halo p-4 md:p-6 flex flex-col md:flex-row md:items-center gap-4 group cursor-pointer border-l-4 border-l-live-accent">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full border-2 border-live-accent/50 flex items-center justify-center group-hover:bg-live-accent group-hover:border-live-accent transition-all">
+                        <i class="fa-solid fa-check text-live-deep opacity-0 group-hover:opacity-100 font-bold"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-lg group-hover:text-live-accent transition-colors">Homologação TEF CNPJ Castor</h4>
+                        <p class="text-sm text-text-muted">Contratar/Configurar TEF para permitir emissão de cupom fiscal.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-text-muted border border-white/10">Admin / TI</span>
+                        <span class="px-3 py-1 rounded-full bg-live-accent/10 text-live-accent font-mono">5 dias</span>
+                    </div>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="card-halo p-4 md:p-6 flex flex-col md:flex-row md:items-center gap-4 group cursor-pointer border-l-4 border-l-live-accent">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full border-2 border-live-accent/50 flex items-center justify-center group-hover:bg-live-accent group-hover:border-live-accent transition-all">
+                        <i class="fa-solid fa-check text-live-deep opacity-0 group-hover:opacity-100 font-bold"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-lg group-hover:text-live-accent transition-colors">Mapeamento de Fornecedores</h4>
+                        <p class="text-sm text-text-muted">Listar marcas exclusivas da Castor para parametrização de bloqueio.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-text-muted border border-white/10">Curuca / Compras</span>
+                        <span class="px-3 py-1 rounded-full bg-live-accent/10 text-live-accent font-mono">3 dias</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Script de Interatividade V5.2 -->
+    <script>
+        // Efeito Flashlight (Lanterna)
+        const flashlight = document.getElementById('flashlight');
+        
+        // Verifica se o dispositivo suporta hover (Desktop)
+        if (window.matchMedia('(hover: hover)').matches) {
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                // Atualiza a posição da luz via variáveis CSS para performance
+                flashlight.style.setProperty('--mouse-x', `${x}px`);
+                flashlight.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Reaplica o gradiente dinâmico
+                flashlight.style.background = `radial-gradient(
+                    600px circle at ${x}px ${y}px, 
+                    rgba(0, 232, 0, 0.06), 
+                    transparent 40%
+                )`;
+            });
+        }
+        
+        // Intersection Observer para animação Fade-In ao rolar
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-in').forEach((el) => {
+            // Estado inicial garantido pelo CSS, mas reforçamos aqui se necessário
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
